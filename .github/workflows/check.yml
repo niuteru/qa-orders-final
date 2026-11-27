@@ -15,5 +15,9 @@ jobs:
       - name: Собрать образ
         run: docker build -t qa-orders:lesson .
       - name: Запустить расчет
-        run: docker run --rm qa-orders:lesson
+        run: docker run --rm qa-orders:lesson python orders.py > run.log
+      - name: Найти заказ 42
+        run: grep -F 'order=42 ' run.log
+      - name: Проверить сумму
+        run: grep -F 'order=42 total=2300 RUB' run.log
         
