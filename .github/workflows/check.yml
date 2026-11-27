@@ -12,3 +12,8 @@ jobs:
       - uses: actions/checkout@v6
       - name: Найти программу
         run: ls orders.py
+      - name: Собрать образ
+        run: docker build -t qa-orders:lesson .
+      - name: Запустить расчет
+        run: docker run --rm qa-orders:lesson
+        
