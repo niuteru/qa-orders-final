@@ -4,4 +4,3 @@ WORKDIR /app
 
 COPY orders.py . 
 
-CMD ["python", "orders.py"]
